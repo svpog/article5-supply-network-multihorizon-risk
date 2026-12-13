@@ -1,0 +1,73 @@
+{
+  "status": "csv_and_curves_pass_code_review_pending",
+  "rows": 12000,
+  "valid_rows": 11712,
+  "pairs": 2000,
+  "valid_pairs": 1952,
+  "metadata_protocol_version": null,
+  "metadata_commit": null,
+  "sha256": {
+    "raw": "abf35611c86116c33aff8a7b7dba930c456731519e5ec7fb0db86be0f305567a",
+    "metadata": "6e81a5f2d0b8b15021300c277ad168574e59df639ef769613994740ab98239ed",
+    "curves": "ac1d0fc8b438c34da2056f0ef516c187f8300a1ea31f949eb990d74583a52e88"
+  },
+  "cells": [
+    {
+      "topology": "dense",
+      "N": 30,
+      "valid_pairs": 200
+    },
+    {
+      "topology": "dense",
+      "N": 50,
+      "valid_pairs": 200
+    },
+    {
+      "topology": "dense",
+      "N": 80,
+      "valid_pairs": 200
+    },
+    {
+      "topology": "dense",
+      "N": 120,
+      "valid_pairs": 200
+    },
+    {
+      "topology": "hierarchical",
+      "N": 30,
+      "valid_pairs": 193
+    },
+    {
+      "topology": "hierarchical",
+      "N": 50,
+      "valid_pairs": 192
+    },
+    {
+      "topology": "hierarchical",
+      "N": 80,
+      "valid_pairs": 193
+    },
+    {
+      "topology": "hierarchical",
+      "N": 120,
+      "valid_pairs": 191
+    },
+    {
+      "topology": "hierarchical",
+      "N": 160,
+      "valid_pairs": 192
+    },
+    {
+      "topology": "hierarchical",
+      "N": 200,
+      "valid_pairs": 191
+    }
+  ],
+  "curve_rows": 1182912,
+  "rho_max_abs_diff_by_horizon": {
+    "5": 2.220446049250313e-16,
+    "10": 3.3306690738754696e-16,
+    "20": 4.440892098500626e-16,
+    "100": 3.3306690738754696e-16
+  }
+}

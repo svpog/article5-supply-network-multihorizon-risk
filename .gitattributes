@@ -1,0 +1,2 @@
+# Preserve SHA-256 of audited inputs and frozen code on all platforms.
+* -text

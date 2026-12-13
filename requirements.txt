@@ -1,0 +1,16 @@
+numpy>=1.24
+pandas>=2.0,<4.0
+scipy>=1.10
+pytest>=7.0
+PyYAML>=6.0
+matplotlib>=3.7
+# Optional for direct Parquet reading: pyarrow>=12
+
+# pandas<4.0 is pinned because pandas 4.x removes the
+# `pd.read_csv(..., float_precision='round_trip')` option that the loader and
+# the verify_results.py helper use for exact round-trip of the archived
+# numeric tables. When pandas 4.x support lands, replace that option with an
+# equivalent round-trip reader.
+
+# Actual installed versions used to produce the archived results are
+# recorded in requirements-reproduction.txt and in A5_QA.json.

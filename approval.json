@@ -1,0 +1,34 @@
+{
+  "record_type": "public_redacted_snapshot_of_internal_scientific_authorization",
+  "status": "frozen_approved",
+  "branch": "A",
+  "approved_by": "Погорєлов Станіслав Вікторович",
+  "approved_date": "2026-12-12",
+  "code_review_pass": true,
+  "math_review_pass": true,
+  "time_convention_verified": true,
+  "reviewed_core_version": "v1.0",
+  "candidate_core_version": "v1.1",
+  "u1_included": false,
+  "data_basis": "FAIR only; source selection before risk evaluation",
+  "public_sanitization": {
+    "applied": true,
+    "applied_at_utc": "2026-12-13",
+    "fields_removed_from_public_record": [
+      "production_commit",
+      "production_config_sha256",
+      "fair_protocol_frozen_version",
+      "spec_sha256",
+      "protocol_sha256",
+      "independent_review_sha256",
+      "source_data_package_sha256",
+      "source_sha256",
+      "config_sha256",
+      "code_sha256"
+    ],
+    "rationale": "The original internal approval record references the originating study's internal protocol version, the source commit of the internal production repository, the SHA-256 hashes of an internal series-design document and other internal review and specification artifacts, and the code hashes of the internal reproduction entry point (run_article5.py) which is not distributed in this release. Public reproduction uses PUBLIC_RELEASE_RECORD.json for validation; this file is retained only as a provenance snapshot of the original scientific-authorization act.",
+    "authoritative_public_validation_input": "PUBLIC_RELEASE_RECORD.json",
+    "internal_record_location": "preserved in the authors' internal scientific archive; not part of this public release"
+  },
+  "warning": "This file is a human-readable provenance snapshot, not an executable approval record for public reproduction. Use PUBLIC_RELEASE_RECORD.json and public_run.py."
+}

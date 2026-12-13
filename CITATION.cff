@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: If you use this software, please cite this version.
+title: Supply network multi-horizon risk assessment
+abstract: Reproducible multi-horizon risk assessment of supply network recovery under
+  stochastic disruptions using upper-tail Expected Shortfall (ES) with fractional
+  tail mass. The software computes joint and separate multi-horizon ES, their gap
+  D and horizon-wise decomposition, a tie-aware common-tail criterion, and ranking-change
+  intervals along a prescribed weight profile. It includes a frozen pre-registered
+  configuration, paired-stratified bootstrap confidence intervals for the primary
+  combination, and bit-exact rational-arithmetic ranking intervals for two preselected
+  cells. The distribution contains the archived paired FAIR synthetic trajectories
+  used in the analysis; it does not generate new networks or simulate recovery. The
+  FAIR trajectories are shared with a separate study of recovery architectures.
+type: software
+version: 1.1.0
+authors:
+- family-names: Yanovskyi
+  given-names: Oleksii
+  orcid: https://orcid.org/0009-0002-4310-2843
+  affiliation: National Technical University "Kharkiv Polytechnic Institute"
+- family-names: Pohorielov
+  given-names: Stanislav
+  orcid: https://orcid.org/0000-0002-0189-8655
+  affiliation: National Technical University "Kharkiv Polytechnic Institute"
+keywords:
+- supply networks
+- expected shortfall
+- CVaR
+- multi-horizon risk
+- recovery
+- ranking stability
+- reproducibility
+- paired bootstrap
+- rational arithmetic
+license: MIT
+repository-code: https://github.com/svpog/article5-supply-network-multihorizon-risk
+url: https://github.com/svpog/article5-supply-network-multihorizon-risk
+date-released: '2026-12-13'
+doi: 10.5281/zenodo.25149935

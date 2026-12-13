@@ -1,0 +1,11 @@
+{
+  "record_purpose": "Historical provenance of this public release candidate.",
+  "release_candidate": "1.1.0",
+  "math_core_version": "A5 v1.1",
+  "frozen_core_summary": "Six Python math-core modules (multihorizon_risk, bootstrap_analysis, ranking_analysis, tail_analysis, data_loader, generate_figures) distributed without modification relative to the internal scientific archive, except for a single documented non-numerical change to data_loader.py (reads the sanitized metadata tolerantly). The public reproduction entry point is public_run.py.",
+  "excluded": "Simulation source code, historical experimental-series data, internal protocol and review documents, the internal series-design document, and the internal reproduction entry point.",
+  "scope": "Analysis of archived synthetic trajectories; not independent regeneration of network simulations.",
+  "fair_data_shared_use": "The FAIR trajectories distributed here are the shared experimental base of two separate studies: this one and a companion study of recovery architectures. This is stated explicitly rather than hidden.",
+  "authoritative_public_validation_input": "PUBLIC_RELEASE_RECORD.json",
+  "historical_verification_scope": "Earlier verification results refer to RC2/RC3; final release metadata do not change the numerical inputs or analysis code."
+}

@@ -1,0 +1,49 @@
+{
+  "release_candidate": "1.1.0",
+  "math_core_version": "v1.1",
+  "public_sanitization_applied": true,
+  "public_sanitization_date_utc": "2026-12-13",
+  "record_purpose": "Public preparation record for the A5 analysis release. This record is the authoritative validation input for `public_run.py`. It lists the SHA-256 hashes of files actually distributed in this public package and nothing else. It does not reference the originating study, its internal protocol, or the production repository.",
+  "relationship_to_approval_json": "approval.json is a redacted public snapshot of the authors' original scientific-authorization record, preserved for provenance only. It is NOT used by public_run.py for validation. The internal, non-redacted approval record is retained in the authors' internal scientific archive.",
+  "release_candidate_to_final_compatibility": "The public runner and scientific inputs are unchanged from the verified RC3 candidate. The final record identifies release 1.1.0.",
+  "public_inputs_sha256": {
+    "raw": "abf35611c86116c33aff8a7b7dba930c456731519e5ec7fb0db86be0f305567a",
+    "metadata": "6e81a5f2d0b8b15021300c277ad168574e59df639ef769613994740ab98239ed",
+    "curves": "ac1d0fc8b438c34da2056f0ef516c187f8300a1ea31f949eb990d74583a52e88"
+  },
+  "config_sha256": "d35af8072d4e1efa4f8fc38a7757a02f52f2de71d5f3c4ea12ce0c2e2a5f412e",
+  "math_core_sha256": {
+    "multihorizon_risk.py": "86142230bdda140c1ed0cb854a7eae263a53a858cba4bcd83e7cbf910d079421",
+    "bootstrap_analysis.py": "f7fbad99f3b72751f13c78523b0efb62167dfcc076281578972841de03d44e7c",
+    "ranking_analysis.py": "eaffc5a705b259fc8acbcc97e5ece007d83a1f86bbc9d72ee5286daa70236b14",
+    "tail_analysis.py": "5e7916732de9fe59d7717efd2c33b2979a5e05cf61762442d1765163bf0cdc2f",
+    "data_loader.py": "4288aaa9c97894d3db8d4a8e5550d1f64ccb1f3145a6b11a03ad285be9b6c8a4",
+    "generate_figures.py": "9580166fb091ec6b7b6c2a964744d01dc3cdd300e6958a98c9ad51d94ce745a6"
+  },
+  "public_runner_sha256": {
+    "public_run.py": "3abeea4c600625c8e1bac02996702166783d3b7ac0dc56ea0015932163b5da5c"
+  },
+  "math_core_identity_with_internal_record": {
+    "status": "five of six math-core modules are bit-identical to the modules named in approval.json's internal code_sha256 field; data_loader.py differs by a single documented change replacing `m['protocol_version']` / `m['git_commit_hash']` with `m.get('protocol_version')` / `m.get('git_commit_hash')`. The change is non-numerical and does not affect computed outputs; it tolerates the sanitized metadata whose SHA-256 differs from the internal archive's.",
+    "unchanged": [
+      "multihorizon_risk.py",
+      "bootstrap_analysis.py",
+      "ranking_analysis.py",
+      "tail_analysis.py",
+      "generate_figures.py"
+    ],
+    "changed": {
+      "data_loader.py": {
+        "diff_summary": "line 34: `m['protocol_version']` -> `m.get('protocol_version')`, `m['git_commit_hash']` -> `m.get('git_commit_hash')`",
+        "rationale": "the sanitized public run_metadata.json does not carry those fields; the audit reporter reads them into an informational dict but does not use them for any check"
+      }
+    }
+  },
+  "excluded_from_public_release": [
+    "run_article5.py (internal reproduction entry point; was replaced by public_run.py because the internal entry point validated private approval fields and embedded the SHA of an internal series-design document)",
+    "docs/series_FAIR.yaml (internal series-design document containing pre-registered margins and the lineage of experimental series from a companion study)",
+    "docs/FAIR_Protocol_v1_1.md and all other internal protocol/review documents (not distributed)",
+    "simulation source code and all historical experimental-series data (not distributed)"
+  ],
+  "release_preparation_date_utc": "2026-12-13"
+}

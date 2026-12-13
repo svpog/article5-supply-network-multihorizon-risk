@@ -1,0 +1,121 @@
+{
+  "release_candidate": "1.1.0",
+  "verification_date_utc": "2026-12-13",
+  "status": "pass",
+  "numerical_identity_summary": "Claude verification environment (Python 3.13.18 on Linux glibc with numpy 2.5.x / pandas 3.1.x) regenerates all five archived CSV result tables byte-for-byte. ChatGPT independent verification environment (Python 3.13.5 with numpy 2.3.5 / pandas 2.2.3 / scipy 1.17 / matplotlib 3.10.8) reproduces the same five tables to within max_abs_numeric_diff <= 1.4129322711831094e-15 and reports one near_threshold toggle at row 569 (hierarchical N=30, L3, post, W0, alpha=0.10). These two outcomes are both expected: byte identity requires that the host's libm produce identical floating-point rounding, which it does on the Linux glibc toolchain the archived tables were produced on, and which it may not on other toolchains. The ULP-level ChatGPT outcome and the single near_threshold toggle are documented, environment-dependent, and do not affect any primary or secondary scientific result.",
+  "claude_verification": {
+    "environment": {
+      "python": "3.13.18",
+      "platform": "linux_x86_64_glibc",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "pytest": "9.2.0",
+        "matplotlib": "3.11.2",
+        "PyYAML": "6.0.4"
+      }
+    },
+    "status": "pass",
+    "tables": {
+      "A5_contrasts.csv": {
+        "rows": 220,
+        "max_abs_numeric_diff": 0.0,
+        "bit_identical_to_archive": true
+      },
+      "A5_horizon_decomposition.csv": {
+        "rows": 2640,
+        "max_abs_numeric_diff": 0.0,
+        "bit_identical_to_archive": true
+      },
+      "A5_rank_grid.csv": {
+        "rows": 2020,
+        "max_abs_numeric_diff": 0.0,
+        "bit_identical_to_archive": true
+      },
+      "A5_rank_intervals.csv": {
+        "rows": 7844,
+        "max_abs_numeric_diff": 0.0,
+        "bit_identical_to_archive": true
+      },
+      "A5_risk.csv": {
+        "rows": 660,
+        "max_abs_numeric_diff": 0.0,
+        "bit_identical_to_archive": true
+      }
+    },
+    "bootstrap_indices_equal": true,
+    "scenario_ids_equal": true,
+    "tail_status_counts_equal": true,
+    "near_threshold_exceptions": [],
+    "output_files_bit_identical_to_archive_count": 10,
+    "tests_passed": 44,
+    "manifest_files_verified": 49,
+    "manuscript_figure_files_regenerated": 8
+  },
+  "chatgpt_independent_verification_RC2": {
+    "environment": {
+      "python": "3.13.5",
+      "packages": {
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scipy": "1.17.0",
+        "pytest": "9.0.2",
+        "matplotlib": "3.10.8",
+        "PyYAML": "6.0.3"
+      }
+    },
+    "status": "pass_with_diagnostic_warning",
+    "tables": {
+      "A5_contrasts.csv": {
+        "rows": 220,
+        "max_abs_numeric_diff": 2.220446049250313e-16
+      },
+      "A5_horizon_decomposition.csv": {
+        "rows": 2640,
+        "max_abs_numeric_diff": 2.220446049250313e-16
+      },
+      "A5_rank_grid.csv": {
+        "rows": 2020,
+        "max_abs_numeric_diff": 1.6653345369377348e-16
+      },
+      "A5_rank_intervals.csv": {
+        "rows": 7844,
+        "max_abs_numeric_diff": 0.0
+      },
+      "A5_risk.csv": {
+        "rows": 660,
+        "max_abs_numeric_diff": 1.4129322711831094e-15
+      }
+    },
+    "near_threshold_exceptions": [
+      {
+        "row": 569,
+        "topology": "hierarchical",
+        "N": 30,
+        "variant": "post",
+        "alpha": 0.1,
+        "profile": "W0",
+        "arch": "L3",
+        "reference": true,
+        "reproduced": false
+      }
+    ],
+    "notes": "The RC2 ChatGPT run exercised the public reproduction pipeline (public_run.py + PUBLIC_RELEASE_RECORD.json) and its negative-tampering checks for raw / config / runner / math_core inputs; all four negative checks rejected the tampered inputs as expected. Eight manuscript figures regenerated. Targeted scan for a predefined list of internal identifiers (hardcoded internal hash prefixes, companion-study directory and series names, internal pre-registration margins, host sandbox paths, internal repository name): zero matches in scanned text."
+  },
+  "public_reproduction_commands": [
+    "python -m pytest -q",
+    "python scripts/verify_manifest.py",
+    "python public_run.py audit   --raw data/FAIR/raw_results.csv --metadata data/FAIR/run_metadata.json --curves data/FAIR/Q_curves.csv.gz --out reproduced",
+    "python public_run.py analyze --raw data/FAIR/raw_results.csv --metadata data/FAIR/run_metadata.json --curves data/FAIR/Q_curves.csv.gz --record PUBLIC_RELEASE_RECORD.json --out reproduced",
+    "python scripts/verify_results.py reproduced",
+    "python scripts/generate_manuscript_figures.py . reproduced"
+  ],
+  "notes_for_public_reproduction": [
+    "Byte identity of regenerated results is environment-dependent. A tolerance of max_abs_numeric_diff <= 1e-12 is the formal pass criterion applied by scripts/verify_results.py. Users on a different toolchain should expect ULP-level deviations and may see the single near_threshold toggle described above.",
+    "Plot binary bytes may differ across matplotlib versions (metadata timestamps and font hashes); visual content is identical.",
+    "pandas is pinned to <4.0 in requirements.txt because the loader and verifier use read_csv(..., float_precision='round_trip') which is removed in pandas 4.x.",
+    "The data_loader.py in this public release carries a single documented non-numerical change (reads metadata fields tolerantly) relative to the internal archive; see PUBLIC_RELEASE_RECORD.json for the diff summary."
+  ],
+  "historical_verification_scope": "Earlier verification results refer to RC2/RC3; final release metadata do not change the numerical inputs or analysis code."
+}

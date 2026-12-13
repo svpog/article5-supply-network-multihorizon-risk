@@ -1,0 +1,31 @@
+{
+  "series_id": "FAIR",
+  "description": "Paired synthetic trajectories for six recovery architectures (C1, C3-static, C3-greedy, L1, G3, L3). This JSON is the public, sanitized provenance for the trajectories in this archive; it is a derived public artifact, not the original internal run record.",
+  "timestamp_utc": "2026-12-06T23:01:00Z",
+  "python_version": "3.10.12",
+  "cells": [
+    {"topology": "hierarchical", "N": 30},
+    {"topology": "hierarchical", "N": 50},
+    {"topology": "hierarchical", "N": 80},
+    {"topology": "hierarchical", "N": 120},
+    {"topology": "hierarchical", "N": 160},
+    {"topology": "hierarchical", "N": 200},
+    {"topology": "dense", "N": 30},
+    {"topology": "dense", "N": 50},
+    {"topology": "dense", "N": 80},
+    {"topology": "dense", "N": 120}
+  ],
+  "architectures": ["C1", "C3-static", "C3-greedy", "L1", "G3", "L3"],
+  "M_per_cell": 200,
+  "T": 100,
+  "alpha_cvar": 0.1,
+  "bootstrap_B": 2000,
+  "random_seed_base": 10000,
+  "p_v": 0.2,
+  "pessimistic_cvar_default": "1_over_T_plus_1",
+  "pessimistic_cvar_extreme": 0.0,
+  "n_rows_total": 12000,
+  "n_rows_valid": 11712,
+  "elapsed_seconds": 134.14,
+  "public_sanitization_note": "Fields naming the originating study, its internal protocol file, the internal series lineage and the source commit were redacted for public release; those fields are preserved in the internal scientific archive. The numerical content of raw_results.csv, Q_curves.csv.gz and Q_curves.parquet is unchanged."
+}

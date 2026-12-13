@@ -1,0 +1,12 @@
+{
+  "equality_status_counts": {
+    "different_tails": 366,
+    "common_tail": 289,
+    "unresolved_near_zero": 5
+  },
+  "primary_status_counts": {
+    "different_tails": 33,
+    "common_tail": 26,
+    "unresolved_near_zero": 1
+  }
+}
